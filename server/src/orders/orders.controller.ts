@@ -10,6 +10,12 @@ export class OrdersController {
     return this.ordersService.findAll();
   }
 
+  // this needs to be before :id otherwise nestjs thinks "summary" is an id
+  @Get('summary')
+  getSummary() {
+    return this.ordersService.getGarmentStatusSummary();
+  }
+
   @Get(':id')
   getOrder(@Param('id') id: string): Order | { error: string } {
     const order = this.ordersService.findOne(id);

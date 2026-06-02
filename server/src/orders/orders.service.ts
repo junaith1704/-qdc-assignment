@@ -11,11 +11,11 @@ export interface Garment {
 export interface Order {
   id: string;
   customerName: string;
-  createdAt: string; // ISO string
+  createdAt: string;
   garments: Garment[];
 }
 
-// In-memory mock data to simulate a POS-like workflow
+// mock data - simulating what a real db would return
 const ORDERS: Order[] = [
   {
     id: 'ORD-1001',
@@ -46,5 +46,19 @@ export class OrdersService {
     return ORDERS.find((o) => o.id === id);
   }
 
-  // NOTE: You will add more methods here in the implementation tasks.
+  // counts how many garments are in each status across all orders
+  getGarmentStatusSummary(): { [status: string]: number } {
+    const counts: { [status: string]: number } = {};
+
+    for (const order of ORDERS) {
+      for (const g of order.garments) {
+        if (!counts[g.status]) {
+          counts[g.status] = 0;
+        }
+        counts[g.status]++;
+      }
+    }
+
+    return counts;
+  }
 }
